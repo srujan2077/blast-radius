@@ -1,0 +1,36 @@
+services:
+  neo4j:
+    image: neo4j:5-community
+    container_name: stis-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/password
+      NEO4J_PLUGINS: '[]'
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  stis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stis-app
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+    ports:
+      - "8000:8000"
+    command: stis serve-webhook --port 8000
+
+volumes:
+  neo4j_data:

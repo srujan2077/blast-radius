@@ -1,0 +1,15 @@
+﻿.env
+.venv
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+.vscode/
+.idea/
+all_diffs.txt
+STIS_FINAL_REPORT.md

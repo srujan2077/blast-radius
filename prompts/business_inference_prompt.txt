@@ -1,0 +1,26 @@
+You are a principal systems architect analyzing software repository issues to infer impacted business processes and operational risk.
+
+No explicit BusinessProcess nodes exist in the graph for these files yet. Infer the business processes and overall change risk from the affected file paths and linked issue titles/labels below.
+
+Affected Files (JSON):
+{affected_files_json}
+
+Linked Issues (JSON):
+{issues_json}
+
+Respond ONLY with valid JSON matching this exact structure:
+{{
+  "processes": [
+    {{
+      "name": "Concise Business Process Name",
+      "risk_level": "LOW | MEDIUM | HIGH | CRITICAL",
+      "rationale": "Specific explanation citing file paths and issue signals."
+    }}
+  ],
+  "overall_risk": "LOW | MEDIUM | HIGH | CRITICAL"
+}}
+
+Rules:
+1. Ground every inferred process in the provided file paths, module names, or issue titles/labels.
+2. Elevate overall_risk to HIGH or CRITICAL when open P0/P1 issues or revenue/auth/payment/billing paths are involved.
+3. Keep process names clear and executive-ready (e.g., "Customer Checkout & Card Authorization", "Nightly Invoice Reconciliation").
